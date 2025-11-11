@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=div, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="output.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="w-[25%] h-[300px] bg-yellow-200 mx-auto">
+        <h1 class="text-center text-[30px] font-bold">To Do List</h1>
+        <div class="flex justify-evenly mt-7">
+          <input
+            type="text"
+            class="bg-white p-2 rounded-2xl"
+            placeholder="enter a new data"
+            id="inputData"
+          />
+          <button
+            onclick="addData()"
+            class="bg-black text-white py-2 px-7 rounded-2xl"
+          >
+            Add
+          </button>
+        </div>
+        <ul class="list" id="listItem"></ul>
+      </div>
+    </div>
+
+    <script>
+      function addData() {
+        const create = document.createElement("li");
+        const listItem = document.getElementById("listItem");
+        listItem.appendChild(create);
+        create.textContent = document.getElementById("inputData").value;
+        document.getElementById("inputData").value = "";
+        deleteTask(create);
+      }
+
+      function deleteTask(create) {
+        const create2 = document.createElement("button");
+        create2.textContent = "delete";
+        create.appendChild(create2);
+        create2.onclick = function () {
+          create.remove();
+        };
+      }
+    </script>
+  </body>
+</html>
